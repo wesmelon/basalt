@@ -182,9 +182,8 @@ and the expert tiers across both cards.
 
 ## An older peer card
 
-Older peer kernels are opt-in: sm_89 (Ada) with `-DPEER_ADA=ON`, and sm_86 or sm_80 (Ampere) with
-`-DPEER_AMPERE=ON`. Ampere peers are enabled only for Qwen4-35B-A3B and Flash-Next. Select the Blackwell
-card first, for example `"gpu": "0,1"` and `"gpu-mode": "peer"` when Blackwell is CUDA 0 and Ampere is CUDA 1.
+Two older architectures can be built for the peer's kernels, each beside an sm_120 main card: sm_89 (Ada) with the
+`-DPEER_ADA=ON` build flag and sm_86 or sm_80 (Ampere) with `-DPEER_AMPERE=ON` (both off by default to keep build times down). Without it, or for any other pre-Blackwell card, the card is refused at the start.
 What such a peer does:
 
 - It holds experts and computes their rows with the standard-CUDA kernels (Q8_1/Q2_0, NVFP4 and the GGUF i-quant rows, dp4a
